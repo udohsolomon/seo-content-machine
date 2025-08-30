@@ -1,6 +1,10 @@
 import { MCPClient } from "@mastra/mcp";
 import dotenv from 'dotenv';
-dotenv.config({ path: '/Users/alexandergirardet/Code/vibeflow-projects/seo-blogs/.env' });
+import path from 'path';
+
+// Load .env file from the correct location
+const envPath = path.resolve(process.cwd(), '../../.env');
+dotenv.config({ path: envPath });
 
 // Singleton MCP Client instance
 let mcpClientInstance: MCPClient | null = null;
@@ -11,30 +15,31 @@ export function getMCPClient(): MCPClient {
         mcpClientInstance = new MCPClient({
             timeout: 30000,
             servers: {
-                dataForSEO: {
-                    command: "npx",
-                    args: [
-                        "-y",
-                        "@smithery/cli@latest",
-                        "run",
-                        "@moaiandin/mcp-dataforseo",
-                        "--key",
-                        process.env.DATA_FOR_SEO_KEY!,
-                        "--profile",
-                        "characteristic-walrus-1kqMhO"
-                    ]
-                },
+                // Temporarily disabled DataForSEO MCP due to timeout issues
+                // dataForSEO: {
+                //     command: "npx",
+                //     args: [
+                //         "-y",
+                //         "@smithery/cli@latest",
+                //         "run",
+                //         "@moaiandin/mcp-dataforseo",
+                //         "--key",
+                //         process.env.DATA_FOR_SEO_KEY!,
+                //         "--profile",
+                //         "characteristic-walrus-1kqMhO"
+                //     ]
+                // },
                 // Commented out firecrawlMCP - uncomment if needed
-                firecrawlMCP: {
-                    command: "npx",
-                    args: [
-                        "-y",
-                        "firecrawl-mcp"
-                    ],
-                    env: {
-                        FIRECRAWL_API_KEY: process.env.FIRECRAWL_API_KEY!
-                    }
-                }
+                // firecrawlMCP: {
+                //     command: "npx",
+                //     args: [
+                //         "-y",
+                //         "firecrawl-mcp"
+                //     ],
+                //     env: {
+                //         FIRECRAWL_API_KEY: process.env.FIRECRAWL_API_KEY!
+                //     }
+                // }
             }
         });
     }

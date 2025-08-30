@@ -2,7 +2,11 @@ import Replicate from "replicate";
 import { createTool } from "@mastra/core";
 import { z } from "zod";
 import dotenv from 'dotenv';
-dotenv.config({ path: '/Users/alexandergirardet/Code/vibeflow-projects/seo-blogs/.env' });
+import path from 'path';
+
+// Load .env file from the correct location
+const envPath = path.resolve(process.cwd(), '../../.env');
+dotenv.config({ path: envPath });
 
 const generateHeroImageInput = (prompt: string) => ({
     prompt: prompt,
